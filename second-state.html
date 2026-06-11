@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SECOND STATE — BECOME AGAIN.</title>
+<meta name="description" content="SECOND STATE is a mindset and lifestyle brand centered around self-evolution. Built for those committed to becoming more than they were yesterday.">
+<meta property="og:title" content="SECOND STATE — BECOME AGAIN.">
+<meta property="og:description" content="Faith. Discipline. Progress. Built for the next version of you.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#000000;
+  --white:#ffffff;
+  --bone:#F5F2EB;
+  --stone:#D8D4CC;
+  --charcoal:#2A2A2A;
+  --olive:#4A4A44;
+  --mid:#888;
+  --transition:0.6s cubic-bezier(0.16,1,0.3,1);
+  --transition-fast:0.3s cubic-bezier(0.16,1,0.3,1);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Montserrat',sans-serif;
+  background:var(--bone);
+  color:var(--black);
+  overflow-x:hidden;
+  cursor:none;
+}
+/* CURSOR */
+.cursor{
+  position:fixed;
+  width:8px;height:8px;
+  background:var(--black);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9999;
+  transition:transform 0.15s ease,opacity 0.15s ease;
+  transform:translate(-50%,-50%);
+}
+.cursor-ring{
+  position:fixed;
+  width:32px;height:32px;
+  border:1px solid rgba(0,0,0,0.4);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9998;
+  transition:transform 0.4s cubic-bezier(0.16,1,0.3,1),opacity 0.3s;
+  transform:translate(-50%,-50%);
+}
+/* PAGES */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:100;
+  padding:0 5vw;
+  height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background var(--transition-fast),border-color var(--transition-fast);
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{
+  background:rgba(245,242,235,0.95);
+  backdrop-filter:blur(12px);
+  border-bottom-color:rgba(0,0,0,0.08);
+}
+.nav-logo{
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  cursor:pointer;
+  color:var(--black);
+  text-decoration:none;
+}
+.nav-links{
+  display:flex;gap:40px;list-style:none;
+}
+.nav-links a{
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:var(--black);
+  opacity:0.6;
+  transition:opacity var(--transition-fast);
+  cursor:pointer;
+}
+.nav-links a:hover{opacity:1}
+.nav-right{display:flex;align-items:center;gap:24px}
+.cart-btn{
+  font-size:10px;font-weight:600;
+  letter-spacing:0.2em;text-transform:uppercase;
+  background:var(--black);color:var(--white);
+  border:none;padding:10px 20px;cursor:pointer;
+  transition:opacity var(--transition-fast);
+}
+.cart-btn:hover{opacity:0.8}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{width:22px;height:1px;background:var(--black);display:block;transition:all 0.3s}
+/* HERO */
+.hero{
+  height:100vh;
+  background:var(--black);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 110%, #1a1a1a 0%, transparent 70%),
+    linear-gradient(180deg, #000 0%, #1a1a14 100%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size:80px 80px;
+  animation:gridDrift 20s linear infinite;
+}
+@keyframes gridDrift{0%{transform:translateY(0)}100%{transform:translateY(80px)}}
+.hero-topo{
+  position:absolute;inset:0;
+  opacity:0.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Ccircle cx='200' cy='200' r='180' fill='none' stroke='white' stroke-width='0.5'/%3E%3Ccircle cx='200' cy='200' r='150' fill='none' stroke='white' stroke-width='0.5'/%3E%3Ccircle cx='200' cy='200' r='120' fill='none' stroke='white' stroke-width='0.5'/%3E%3Ccircle cx='200' cy='200' r='90' fill='none' stroke='white' stroke-width='0.5'/%3E%3Ccircle cx='200' cy='200' r='60' fill='none' stroke='white' stroke-width='0.5'/%3E%3Ccircle cx='200' cy='200' r='30' fill='none' stroke='white' stroke-width='0.5'/%3E%3C/svg%3E");
+  background-size:400px 400px;
+}
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;
+  color:var(--white);
+  max-width:900px;
+  padding:0 5vw;
+}
+.hero-eyebrow{
+  font-size:10px;font-weight:600;
+  letter-spacing:0.4em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);
+  margin-bottom:40px;
+  opacity:0;animation:fadeUp 1s 0.3s forwards;
+}
+.hero-title{
+  font-size:clamp(64px,12vw,160px);
+  font-weight:900;
+  letter-spacing:-0.02em;
+  line-height:0.9;
+  text-transform:uppercase;
+  margin-bottom:40px;
+  opacity:0;animation:fadeUp 1s 0.5s forwards;
+}
+.hero-sub{
+  font-size:clamp(13px,1.5vw,16px);
+  font-weight:300;
+  letter-spacing:0.15em;
+  line-height:1.8;
+  color:rgba(255,255,255,0.5);
+  max-width:500px;
+  margin:0 auto 56px;
+  opacity:0;animation:fadeUp 1s 0.7s forwards;
+}
+.hero-btns{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 1s 0.9s forwards;
+}
+.btn-primary{
+  font-size:10px;font-weight:700;
+  letter-spacing:0.25em;text-transform:uppercase;
+  background:var(--white);color:var(--black);
+  border:none;padding:18px 44px;cursor:pointer;
+  transition:all var(--transition-fast);
+  text-decoration:none;display:inline-block;
+}
+.btn-primary:hover{background:var(--stone);transform:translateY(-2px)}
+.btn-outline{
+  font-size:10px;font-weight:700;
+  letter-spacing:0.25em;text-transform:uppercase;
+  background:transparent;color:var(--white);
+  border:1px solid rgba(255,255,255,0.3);
+  padding:18px 44px;cursor:pointer;
+  transition:all var(--transition-fast);
+  text-decoration:none;display:inline-block;
+}
+.btn-outline:hover{border-color:var(--white);transform:translateY(-2px)}
+.hero-scroll{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(255,255,255,0.3);
+  font-size:9px;letter-spacing:0.3em;text-transform:uppercase;
+  opacity:0;animation:fadeUp 1s 1.2s forwards;
+}
+.scroll-line{
+  width:1px;height:40px;
+  background:linear-gradient(rgba(255,255,255,0.3),transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{0%,100%{opacity:0.3}50%{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+/* SECTIONS GENERAL */
+section{padding:clamp(80px,10vw,140px) 5vw}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1),transform 0.9s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+/* STATEMENT SECTION */
+.statement{
+  background:var(--bone);
+  text-align:center;
+}
+.statement-label{
+  font-size:9px;font-weight:700;
+  letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:48px;
+}
+.statement-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,4vw,54px);
+  font-weight:300;
+  line-height:1.5;
+  letter-spacing:0.02em;
+  max-width:900px;margin:0 auto 48px;
+  color:var(--charcoal);
+}
+.statement-text em{font-style:italic;color:var(--black)}
+.statement-divider{
+  width:40px;height:1px;
+  background:var(--black);margin:0 auto;
+}
+/* FEATURED COLLECTION */
+.collection{background:var(--white)}
+.section-header{
+  display:flex;align-items:flex-end;
+  justify-content:space-between;
+  margin-bottom:60px;flex-wrap:wrap;gap:20px;
+}
+.section-tag{
+  font-size:9px;font-weight:700;
+  letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:12px;
+}
+.section-title{
+  font-size:clamp(28px,3.5vw,48px);
+  font-weight:800;letter-spacing:-0.02em;
+  text-transform:uppercase;line-height:1;
+}
+.view-all{
+  font-size:10px;font-weight:700;
+  letter-spacing:0.2em;text-transform:uppercase;
+  text-decoration:none;color:var(--black);
+  border-bottom:1px solid var(--black);
+  padding-bottom:2px;cursor:pointer;
+  transition:opacity var(--transition-fast);
+}
+.view-all:hover{opacity:0.5}
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:2px;
+}
+.product-card{
+  position:relative;overflow:hidden;
+  background:var(--bone);cursor:pointer;
+  transition:transform var(--transition);
+}
+.product-card:hover .product-img-inner{transform:scale(1.05)}
+.product-card:hover .product-quick-add{opacity:1;transform:translateY(0)}
+.product-img{
+  aspect-ratio:3/4;overflow:hidden;
+  position:relative;
+  background:var(--stone);
+}
+.product-img-inner{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform var(--transition);
+  background:var(--charcoal);
+  position:relative;
+}
+.product-img-placeholder{
+  width:100%;height:100%;
+  background:linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.product-img-placeholder svg{opacity:0.12}
+.product-quick-add{
+  position:absolute;bottom:0;left:0;right:0;
+  background:var(--black);color:var(--white);
+  padding:16px;text-align:center;
+  font-size:9px;font-weight:700;
+  letter-spacing:0.3em;text-transform:uppercase;
+  opacity:0;transform:translateY(8px);
+  transition:all var(--transition-fast);
+}
+.product-info{padding:20px 0 24px}
+.product-name{
+  font-size:11px;font-weight:700;
+  letter-spacing:0.2em;text-transform:uppercase;
+  margin-bottom:6px;
+}
+.product-meaning{
+  font-size:11px;font-weight:400;
+  color:var(--mid);margin-bottom:10px;
+  font-style:italic;
+  font-family:'Cormorant Garamond',serif;
+}
+.product-price{
+  font-size:12px;font-weight:600;
+  letter-spacing:0.05em;
+}
+/* PHILOSOPHY SPLIT */
+.philosophy{
+  background:var(--black);color:var(--white);
+  padding:0;display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:80vh;
+}
+.philosophy-visual{
+  background:var(--charcoal);
+  position:relative;overflow:hidden;
+  min-height:500px;
+  display:flex;align-items:center;justify-content:center;
+}
+.philosophy-visual-inner{
+  width:100%;height:100%;
+  position:absolute;inset:0;
+  background:linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.phil-symbol{
+  width:240px;height:240px;
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.phil-symbol::before{
+  content:'';position:absolute;
+  width:160px;height:160px;
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:50%;
+}
+.phil-symbol::after{
+  content:'';position:absolute;
+  width:80px;height:80px;
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:50%;
+}
+.phil-inner-dot{
+  width:12px;height:12px;
+  background:rgba(255,255,255,0.6);
+  border-radius:50%;
+  animation:pulse 3s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:0.6}50%{transform:scale(1.4);opacity:1}}
+.philosophy-content{
+  padding:clamp(60px,8vw,120px) clamp(40px,6vw,80px);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.philosophy-label{
+  font-size:9px;font-weight:700;
+  letter-spacing:0.4em;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);margin-bottom:40px;
+}
+.philosophy-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,5vw,72px);
+  font-weight:300;
+  line-height:1.2;
+  margin-bottom:40px;
+  letter-spacing:0.02em;
+}
+.philosophy-body{
+  font-size:13px;font-weight:400;
+  line-height:2;
+  color:rgba(255,255,255,0.5);
+  margin-bottom:48px;
+  max-width:440px;
+}
+/* PILLARS */
+.pillars{background:var(--bone)}
+.pillars-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:2px;margin-top:60px;
+}
+.pillar-card{
+  padding:48px 32px;
+  background:var(--white);
+  transition:background var(--transition-fast);
+  cursor:default;
+}
+.pillar-card:hover{background:var(--black)}
+.pillar-card:hover .pillar-number,
+.pillar-card:hover .pillar-name,
+.pillar-card:hover .pillar-desc{color:var(--white)}
+.pillar-card:hover .pillar-divider{background:rgba(255,255,255,0.2)}
+.pillar-number{
+  font-size:9px;font-weight:700;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:24px;
+  transition:color var(--transition-fast);
+}
+.pillar-name{
+  font-size:16px;font-weight:800;
+  letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:12px;
+  transition:color var(--transition-fast);
+}
+.pillar-divider{
+  width:24px;height:1px;
+  background:var(--stone);margin-bottom:16px;
+  transition:background var(--transition-fast);
+}
+.pillar-desc{
+  font-size:11px;font-weight:400;
+  line-height:1.8;
+  color:var(--mid);
+  transition:color var(--transition-fast);
+}
+/* NEWSLETTER */
+.newsletter{
+  background:var(--black);color:var(--white);
+  text-align:center;
+}
+.newsletter-title{
+  font-size:clamp(28px,4vw,56px);
+  font-weight:800;letter-spacing:-0.01em;
+  text-transform:uppercase;margin-bottom:16px;
+}
+.newsletter-sub{
+  font-size:13px;font-weight:300;
+  letter-spacing:0.1em;
+  color:rgba(255,255,255,0.4);
+  margin-bottom:48px;
+  max-width:480px;margin-left:auto;margin-right:auto;
+}
+.newsletter-form{
+  display:flex;gap:0;
+  max-width:480px;margin:0 auto;
+  flex-wrap:wrap;gap:2px;
+}
+.newsletter-input{
+  flex:1;min-width:220px;
+  padding:18px 24px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  color:var(--white);
+  font-family:'Montserrat',sans-serif;
+  font-size:12px;letter-spacing:0.05em;
+  outline:none;
+}
+.newsletter-input::placeholder{color:rgba(255,255,255,0.3)}
+.newsletter-input:focus{border-color:rgba(255,255,255,0.4)}
+.newsletter-submit{
+  padding:18px 32px;
+  background:var(--white);color:var(--black);
+  border:none;font-family:'Montserrat',sans-serif;
+  font-size:10px;font-weight:700;
+  letter-spacing:0.2em;text-transform:uppercase;
+  cursor:pointer;transition:opacity var(--transition-fast);
+}
+.newsletter-submit:hover{opacity:0.85}
+/* FOOTER */
+footer{
+  background:var(--black);color:var(--white);
+  padding:60px 5vw 40px;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px;margin-bottom:60px;
+}
+.footer-brand{
+  font-size:18px;font-weight:900;
+  letter-spacing:0.2em;text-transform:uppercase;
+  margin-bottom:20px;
+}
+.footer-tagline{
+  font-size:11px;font-weight:300;
+  letter-spacing:0.1em;
+  color:rgba(255,255,255,0.3);
+  line-height:1.8;
+  max-width:240px;margin-bottom:32px;
+}
+.footer-social{display:flex;gap:16px}
+.footer-social a{
+  font-size:9px;font-weight:700;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);text-decoration:none;
+  transition:color var(--transition-fast);
+  cursor:pointer;
+}
+.footer-social a:hover{color:var(--white)}
+.footer-col-title{
+  font-size:9px;font-weight:700;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);
+  margin-bottom:20px;
+}
+.footer-col-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-col-links a{
+  font-size:11px;font-weight:400;
+  letter-spacing:0.05em;
+  color:rgba(255,255,255,0.5);
+  text-decoration:none;cursor:pointer;
+  transition:color var(--transition-fast);
+}
+.footer-col-links a:hover{color:var(--white)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:32px;border-top:1px solid rgba(255,255,255,0.06);
+  flex-wrap:wrap;gap:16px;
+}
+.footer-copy{
+  font-size:10px;font-weight:400;
+  letter-spacing:0.1em;
+  color:rgba(255,255,255,0.2);
+}
+
+/* ===== SHOP PAGE ===== */
+.shop-hero{
+  padding-top:calc(72px + 60px);
+  padding-bottom:60px;
+  background:var(--bone);
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+.shop-hero h1{
+  font-size:clamp(48px,8vw,96px);
+  font-weight:900;letter-spacing:-0.02em;
+  text-transform:uppercase;line-height:0.9;
+}
+.shop-sub{
+  font-size:12px;font-weight:400;
+  letter-spacing:0.1em;color:var(--mid);
+  margin-top:16px;
+}
+.shop-body{background:var(--white);padding:60px 5vw 100px}
+.shop-filters{
+  display:flex;gap:2px;margin-bottom:48px;
+  flex-wrap:wrap;
+}
+.filter-btn{
+  padding:10px 24px;
+  background:transparent;
+  border:1px solid rgba(0,0,0,0.15);
+  font-family:'Montserrat',sans-serif;
+  font-size:9px;font-weight:700;
+  letter-spacing:0.2em;text-transform:uppercase;
+  cursor:pointer;
+  transition:all var(--transition-fast);
+  color:var(--black);
+}
+.filter-btn.active,
+.filter-btn:hover{background:var(--black);color:var(--white);border-color:var(--black)}
+.shop-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:2px;
+}
+
+/* ===== PRODUCT DETAIL ===== */
+.product-detail{padding-top:72px;background:var(--bone)}
+.product-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:calc(100vh - 72px);
+}
+.product-gallery{
+  position:sticky;top:72px;
+  height:calc(100vh - 72px);
+  background:var(--charcoal);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.gallery-main{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg, #1e1e1e 0%, #111 100%);
+}
+.gallery-symbol{
+  opacity:0.08;
+}
+.product-info-panel{
+  padding:clamp(40px,6vw,80px);
+  background:var(--bone);
+  display:flex;flex-direction:column;
+  justify-content:center;
+  overflow-y:auto;
+  max-height:calc(100vh - 72px);
+}
+.product-collection-tag{
+  font-size:9px;font-weight:700;
+  letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:16px;
+}
+.product-title{
+  font-size:clamp(32px,4vw,56px);
+  font-weight:900;letter-spacing:-0.02em;
+  text-transform:uppercase;line-height:1;
+  margin-bottom:8px;
+}
+.product-subtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:400;font-style:italic;
+  color:var(--olive);margin-bottom:32px;
+}
+.product-price-tag{
+  font-size:24px;font-weight:700;
+  letter-spacing:0.05em;
+  margin-bottom:40px;
+}
+.product-story{
+  font-size:13px;font-weight:400;
+  line-height:2;color:var(--olive);
+  margin-bottom:40px;
+  padding:24px;
+  border-left:2px solid var(--black);
+  background:rgba(0,0,0,0.03);
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;
+}
+.size-label{
+  font-size:9px;font-weight:700;
+  letter-spacing:0.3em;text-transform:uppercase;
+  margin-bottom:12px;
+}
+.size-grid{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.size-btn{
+  width:52px;height:52px;
+  border:1px solid rgba(0,0,0,0.2);
+  background:transparent;
+  font-family:'Montserrat',sans-serif;
+  font-size:11px;font-weight:600;
+  cursor:pointer;
+  transition:all var(--transition-fast);
+}
+.size-btn:hover,.size-btn.active{background:var(--black);color:var(--white);border-color:var(--black)}
+.add-to-cart{
+  width:100%;padding:20px;
+  background:var(--black);color:var(--white);
+  border:none;font-family:'Montserrat',sans-serif;
+  font-size:11px;font-weight:700;
+  letter-spacing:0.3em;text-transform:uppercase;
+  cursor:pointer;
+  transition:all var(--transition-fast);
+  margin-bottom:16px;
+}
+.add-to-cart:hover{background:var(--charcoal);transform:translateY(-2px)}
+.product-meta{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:16px;padding-top:32px;
+  border-top:1px solid rgba(0,0,0,0.08);
+}
+.meta-item{}
+.meta-label{
+  font-size:9px;font-weight:700;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:4px;
+}
+.meta-value{
+  font-size:11px;font-weight:500;
+  letter-spacing:0.05em;
+}
+
+/* ===== ABOUT PAGE ===== */
+.about-hero{
+  height:100vh;background:var(--black);
+  display:flex;align-items:center;
+  padding:0 5vw;position:relative;overflow:hidden;
+}
+.about-hero-content{
+  color:var(--white);
+  max-width:800px;
+}
+.about-eyebrow{
+  font-size:9px;font-weight:700;
+  letter-spacing:0.4em;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);margin-bottom:32px;
+}
+.about-hero-title{
+  font-size:clamp(56px,10vw,128px);
+  font-weight:900;letter-spacing:-0.03em;
+  text-transform:uppercase;line-height:0.85;
+  margin-bottom:48px;
+}
+.about-hero-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(18px,2vw,26px);
+  font-weight:300;font-style:italic;
+  color:rgba(255,255,255,0.5);
+  max-width:560px;line-height:1.7;
+}
+.about-body{background:var(--bone);padding:clamp(80px,10vw,140px) 5vw}
+.about-grid{
+  display:grid;grid-template-columns:1fr 2fr;
+  gap:clamp(40px,8vw,120px);
+  max-width:1200px;margin:0 auto;
+  align-items:start;
+}
+.about-sidebar-label{
+  font-size:9px;font-weight:700;
+  letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--mid);
+  position:sticky;top:100px;
+}
+.about-text h2{
+  font-size:clamp(28px,3.5vw,48px);
+  font-weight:800;letter-spacing:-0.02em;
+  text-transform:uppercase;line-height:1;
+  margin-bottom:32px;
+}
+.about-text p{
+  font-size:14px;font-weight:400;
+  line-height:2;color:var(--olive);
+  margin-bottom:32px;max-width:620px;
+}
+.about-text p strong{color:var(--black);font-weight:600}
+.about-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(22px,3vw,40px);
+  font-weight:300;font-style:italic;
+  color:var(--black);
+  line-height:1.5;
+  padding:48px 0;
+  border-top:1px solid rgba(0,0,0,0.1);
+  border-bottom:1px solid rgba(0,0,0,0.1);
+  margin:48px 0;
+}
+
+/* ===== PURPOSE PAGE ===== */
+.purpose-hero{
+  min-height:100vh;background:var(--black);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:clamp(80px,10vw,140px) 5vw;
+  position:relative;overflow:hidden;
+}
+.purpose-hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 70% at 50% 50%, #111 0%, #000 100%);
+}
+.purpose-hero-content{
+  position:relative;z-index:1;color:var(--white);
+  max-width:800px;
+}
+.purpose-cross{
+  width:48px;height:48px;
+  margin:0 auto 48px;
+  opacity:0.4;
+}
+.purpose-hero-title{
+  font-size:clamp(40px,7vw,96px);
+  font-weight:900;letter-spacing:-0.02em;
+  text-transform:uppercase;line-height:0.9;
+  margin-bottom:40px;
+}
+.purpose-hero-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(18px,2.5vw,28px);
+  font-weight:300;line-height:1.7;
+  color:rgba(255,255,255,0.5);
+  max-width:640px;margin:0 auto;
+}
+.purpose-sections{background:var(--bone)}
+.purpose-section{
+  padding:clamp(80px,10vw,120px) 5vw;
+  border-bottom:1px solid rgba(0,0,0,0.06);
+}
+.purpose-section:last-child{border-bottom:none}
+.purpose-section-label{
+  font-size:9px;font-weight:700;
+  letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:32px;
+}
+.purpose-section-title{
+  font-size:clamp(32px,5vw,72px);
+  font-weight:800;letter-spacing:-0.02em;
+  text-transform:uppercase;line-height:1;
+  margin-bottom:40px;max-width:700px;
+}
+.purpose-section-body{
+  font-size:14px;font-weight:400;
+  line-height:2.1;color:var(--olive);
+  max-width:640px;margin-bottom:40px;
+}
+.purpose-verse{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(20px,2.5vw,32px);
+  font-weight:300;font-style:italic;
+  color:var(--charcoal);
+  line-height:1.6;
+  padding:40px;
+  background:var(--white);
+  border-left:2px solid var(--black);
+  max-width:700px;
+}
+.purpose-verse cite{
+  display:block;margin-top:16px;
+  font-size:11px;font-weight:600;font-style:normal;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--mid);
+}
+
+/* ===== JOURNAL PAGE ===== */
+.journal-hero{
+  padding-top:calc(72px + 80px);
+  padding-bottom:60px;background:var(--black);color:var(--white);
+}
+.journal-hero h1{
+  font-size:clamp(48px,8vw,96px);
+  font-weight:900;letter-spacing:-0.02em;
+  text-transform:uppercase;line-height:0.9;
+}
+.journal-body{background:var(--bone);padding:60px 5vw 100px}
+.journal-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:2px;
+}
+.journal-card{
+  background:var(--white);cursor:pointer;
+  transition:transform var(--transition-fast);
+  overflow:hidden;
+}
+.journal-card:hover{transform:translateY(-4px)}
+.journal-card:hover .journal-card-img-inner{transform:scale(1.04)}
+.journal-card-img{
+  aspect-ratio:16/9;overflow:hidden;
+  background:var(--charcoal);
+}
+.journal-card-img-inner{
+  width:100%;height:100%;
+  background:linear-gradient(135deg, #2a2a2a 0%, #111 100%);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform var(--transition);
+}
+.journal-card-body{padding:32px}
+.journal-card-cat{
+  font-size:9px;font-weight:700;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:12px;
+}
+.journal-card-title{
+  font-size:18px;font-weight:700;
+  letter-spacing:-0.01em;line-height:1.3;
+  margin-bottom:12px;
+}
+.journal-card-excerpt{
+  font-size:12px;font-weight:400;
+  line-height:1.8;color:var(--mid);
+  margin-bottom:20px;
+}
+.journal-card-read{
+  font-size:9px;font-weight:700;
+  letter-spacing:0.2em;text-transform:uppercase;
+  text-decoration:none;color:var(--black);
+  border-bottom:1px solid var(--black);
+  padding-bottom:2px;
+}
+
+/* ===== CONTACT PAGE ===== */
+.contact-page{
+  min-height:100vh;
+  padding-top:72px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+}
+.contact-left{
+  background:var(--black);color:var(--white);
+  padding:clamp(60px,8vw,120px) 5vw;
+  display:flex;flex-direction:column;
+  justify-content:center;
+}
+.contact-title{
+  font-size:clamp(40px,6vw,80px);
+  font-weight:900;letter-spacing:-0.02em;
+  text-transform:uppercase;line-height:0.9;
+  margin-bottom:48px;
+}
+.contact-info{margin-bottom:48px}
+.contact-info-item{
+  margin-bottom:24px;
+}
+.contact-info-label{
+  font-size:9px;font-weight:700;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);margin-bottom:4px;
+}
+.contact-info-value{
+  font-size:14px;font-weight:400;
+  color:rgba(255,255,255,0.7);
+}
+.contact-socials{display:flex;gap:16px;flex-wrap:wrap}
+.contact-social-link{
+  font-size:9px;font-weight:700;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);
+  text-decoration:none;cursor:pointer;
+  transition:color var(--transition-fast);
+}
+.contact-social-link:hover{color:var(--white)}
+.contact-right{
+  background:var(--bone);
+  padding:clamp(60px,8vw,120px) 5vw;
+  display:flex;flex-direction:column;
+  justify-content:center;
+}
+.contact-form-title{
+  font-size:20px;font-weight:800;
+  letter-spacing:0.05em;text-transform:uppercase;
+  margin-bottom:40px;
+}
+.form-group{margin-bottom:24px}
+.form-label{
+  display:block;
+  font-size:9px;font-weight:700;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:8px;
+}
+.form-input,.form-textarea{
+  width:100%;padding:16px 20px;
+  background:var(--white);
+  border:1px solid rgba(0,0,0,0.12);
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;font-weight:400;
+  color:var(--black);outline:none;
+  transition:border-color var(--transition-fast);
+}
+.form-input:focus,.form-textarea:focus{border-color:var(--black)}
+.form-textarea{height:160px;resize:vertical}
+.form-submit{
+  width:100%;padding:18px;
+  background:var(--black);color:var(--white);
+  border:none;font-family:'Montserrat',sans-serif;
+  font-size:10px;font-weight:700;
+  letter-spacing:0.3em;text-transform:uppercase;
+  cursor:pointer;
+  transition:all var(--transition-fast);
+}
+.form-submit:hover{background:var(--charcoal);transform:translateY(-2px)}
+
+/* MOBILE NAV OVERLAY */
+.mobile-menu{
+  position:fixed;inset:0;
+  background:var(--black);z-index:200;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:48px;
+  opacity:0;pointer-events:none;
+  transition:opacity var(--transition-fast);
+}
+.mobile-menu.open{opacity:1;pointer-events:auto}
+.mobile-menu-link{
+  font-size:32px;font-weight:900;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(255,255,255,0.6);
+  text-decoration:none;cursor:pointer;
+  transition:color var(--transition-fast);
+}
+.mobile-menu-link:hover{color:var(--white)}
+.mobile-close{
+  position:absolute;top:24px;right:5vw;
+  background:none;border:none;
+  color:rgba(255,255,255,0.4);
+  font-size:32px;cursor:pointer;
+  line-height:1;
+}
+
+/* CART DRAWER */
+.cart-drawer{
+  position:fixed;top:0;right:0;
+  width:min(440px,100vw);height:100vh;
+  background:var(--bone);
+  z-index:300;
+  transform:translateX(100%);
+  transition:transform var(--transition);
+  display:flex;flex-direction:column;
+  box-shadow:-8px 0 48px rgba(0,0,0,0.2);
+}
+.cart-drawer.open{transform:translateX(0)}
+.cart-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.5);
+  z-index:299;
+  opacity:0;pointer-events:none;
+  transition:opacity var(--transition-fast);
+}
+.cart-overlay.open{opacity:1;pointer-events:auto}
+.cart-header{
+  padding:24px 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+.cart-header-title{
+  font-size:11px;font-weight:700;
+  letter-spacing:0.3em;text-transform:uppercase;
+}
+.cart-close{
+  background:none;border:none;cursor:pointer;
+  font-size:20px;color:var(--black);opacity:0.5;
+  transition:opacity var(--transition-fast);
+}
+.cart-close:hover{opacity:1}
+.cart-body{flex:1;padding:28px;overflow-y:auto}
+.cart-empty{
+  text-align:center;padding:60px 0;
+  font-size:12px;font-weight:400;
+  letter-spacing:0.1em;color:var(--mid);
+  text-transform:uppercase;
+}
+.cart-footer{
+  padding:24px 28px;
+  border-top:1px solid rgba(0,0,0,0.08);
+}
+.cart-total{
+  display:flex;justify-content:space-between;
+  margin-bottom:20px;
+  font-size:11px;font-weight:700;
+  letter-spacing:0.2em;text-transform:uppercase;
+}
+.checkout-btn{
+  width:100%;padding:18px;
+  background:var(--black);color:var(--white);
+  border:none;font-family:'Montserrat',sans-serif;
+  font-size:10px;font-weight:700;
+  letter-spacing:0.3em;text-transform:uppercase;
+  cursor:pointer;
+  transition:opacity var(--transition-fast);
+}
+.checkout-btn:hover{opacity:0.85}
+
+/* LOADING */
+.page-loader{
+  position:fixed;inset:0;
+  background:var(--black);z-index:1000;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity 0.6s ease, visibility 0.6s;
+}
+.page-loader.hidden{opacity:0;visibility:hidden}
+.loader-logo{
+  font-size:14px;font-weight:800;
+  letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--white);
+  animation:loaderPulse 1.5s ease-in-out infinite;
+}
+@keyframes loaderPulse{0%,100%{opacity:0.3}50%{opacity:1}}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .philosophy{grid-template-columns:1fr}
+  .philosophy-visual{min-height:320px;position:static}
+  .product-layout{grid-template-columns:1fr}
+  .product-gallery{position:static;height:60vw;min-height:300px}
+  .product-info-panel{max-height:none;overflow:visible}
+  .contact-page{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero-title{font-size:clamp(48px,15vw,96px)}
+  .footer-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .about-sidebar-label{position:static}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="page-loader" id="loader">
+  <div class="loader-logo">SECOND STATE</div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <span class="cart-header-title">Your State ( <span id="cartCount">0</span> )</span>
+    <button class="cart-close" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">Your cart is empty</div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total</span><span id="cartTotal">$0</span>
+    </div>
+    <button class="checkout-btn">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMobileMenu()">×</button>
+  <a class="mobile-menu-link" onclick="navigate('home');closeMobileMenu()">Home</a>
+  <a class="mobile-menu-link" onclick="navigate('shop');closeMobileMenu()">Shop</a>
+  <a class="mobile-menu-link" onclick="navigate('about');closeMobileMenu()">About</a>
+  <a class="mobile-menu-link" onclick="navigate('purpose');closeMobileMenu()">Purpose</a>
+  <a class="mobile-menu-link" onclick="navigate('journal');closeMobileMenu()">Journal</a>
+  <a class="mobile-menu-link" onclick="navigate('contact');closeMobileMenu()">Contact</a>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="mainNav">
+  <a class="nav-logo" onclick="navigate('home')">SECOND STATE</a>
+  <ul class="nav-links">
+    <li><a onclick="navigate('shop')">Shop</a></li>
+    <li><a onclick="navigate('about')">About</a></li>
+    <li><a onclick="navigate('purpose')">Purpose</a></li>
+    <li><a onclick="navigate('journal')">Journal</a></li>
+    <li><a onclick="navigate('contact')">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="openCart()">Bag ( <span id="navCartCount">0</span> )</button>
+    <button class="hamburger" onclick="openMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ======================== HOME PAGE ======================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-topo"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">State Two Begins.</p>
+      <h1 class="hero-title">Become<br>Again.</h1>
+      <p class="hero-sub">The next version of you is already being built. Will you meet it?</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="navigate('shop')">Shop Collection</button>
+        <button class="btn-outline" onclick="navigate('purpose')">Our Purpose</button>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- BRAND STATEMENT -->
+  <section class="statement reveal">
+    <p class="statement-label">The Philosophy</p>
+    <p class="statement-text">
+      <em>SECOND STATE</em> represents the version of yourself that exists beyond your current limitations. Through discipline, faith, and continuous transformation, every person has the ability to enter their next state.
+    </p>
+    <p class="statement-text" style="font-size:clamp(14px,1.5vw,18px);margin-top:24px;">
+      We create apparel for those committed to becoming more than they were yesterday.
+    </p>
+    <div class="statement-divider"></div>
+  </section>
+
+  <!-- FEATURED COLLECTION -->
+  <section class="collection">
+    <div class="section-header reveal">
+      <div>
+        <p class="section-tag">Featured Collection</p>
+        <h2 class="section-title">STATE_01<br>TRANSITION</h2>
+      </div>
+      <a class="view-all" onclick="navigate('shop')">View All</a>
+    </div>
+    <div class="products-grid">
+      <!-- Products -->
+      <div class="product-card reveal" onclick="navigate('product')">
+        <div class="product-img">
+          <div class="product-img-inner">
+            <div class="product-img-placeholder">
+              <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                <circle cx="30" cy="30" r="28" stroke="white" stroke-width="0.5"/>
+                <circle cx="30" cy="30" r="20" stroke="white" stroke-width="0.5"/>
+                <circle cx="30" cy="30" r="12" stroke="white" stroke-width="0.5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="product-quick-add">Quick Add +</div>
+        </div>
+        <div class="product-info">
+          <p class="product-name">Origin Tee</p>
+          <p class="product-meaning">Where every state begins.</p>
+          <p class="product-price">$58</p>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-1" onclick="navigate('product')">
+        <div class="product-img">
+          <div class="product-img-inner">
+            <div class="product-img-placeholder">
+              <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                <rect x="15" y="15" width="30" height="30" stroke="white" stroke-width="0.5"/>
+                <rect x="22" y="22" width="16" height="16" stroke="white" stroke-width="0.5"/>
+                <line x1="30" y1="5" x2="30" y2="55" stroke="white" stroke-width="0.5"/>
+                <line x1="5" y1="30" x2="55" y2="30" stroke="white" stroke-width="0.5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="product-quick-add">Quick Add +</div>
+        </div>
+        <div class="product-info">
+          <p class="product-name">Transition Tee</p>
+          <p class="product-meaning">Built for in-between moments.</p>
+          <p class="product-price">$62</p>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-2" onclick="navigate('product')">
+        <div class="product-img">
+          <div class="product-img-inner">
+            <div class="product-img-placeholder">
+              <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                <polygon points="30,5 55,50 5,50" stroke="white" stroke-width="0.5" fill="none"/>
+                <polygon points="30,20 45,45 15,45" stroke="white" stroke-width="0.5" fill="none"/>
+              </svg>
+            </div>
+          </div>
+          <div class="product-quick-add">Quick Add +</div>
+        </div>
+        <div class="product-info">
+          <p class="product-name">Ascent Tee</p>
+          <p class="product-meaning">The climb never ends.</p>
+          <p class="product-price">$62</p>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-3" onclick="navigate('product')">
+        <div class="product-img">
+          <div class="product-img-inner">
+            <div class="product-img-placeholder">
+              <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                <circle cx="30" cy="30" r="25" stroke="white" stroke-width="0.5"/>
+                <path d="M30 10 L30 50 M10 30 L50 30 M16 16 L44 44 M16 44 L44 16" stroke="white" stroke-width="0.5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="product-quick-add">Quick Add +</div>
+        </div>
+        <div class="product-info">
+          <p class="product-name">Becoming Tee</p>
+          <p class="product-meaning">Never final. Always forming.</p>
+          <p class="product-price">$64</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY SPLIT -->
+  <div class="philosophy">
+    <div class="philosophy-visual reveal">
+      <div class="philosophy-visual-inner">
+        <div class="phil-symbol">
+          <div class="phil-inner-dot"></div>
+        </div>
+      </div>
+    </div>
+    <div class="philosophy-content reveal reveal-delay-2">
+      <p class="philosophy-label">The Belief</p>
+      <h2 class="philosophy-title">You are not finished<br>becoming.</h2>
+      <p class="philosophy-body">
+        Growth happens in stages. There is always another level. Another version. Another state.
+        <br><br>
+        The person you were yesterday is not the person you are required to be tomorrow.
+        <br><br>
+        SECOND STATE exists to clothe those who have accepted this truth.
+      </p>
+      <button class="btn-outline" onclick="navigate('purpose')" style="display:inline-block;text-decoration:none">Read Our Purpose</button>
+    </div>
+  </div>
+
+  <!-- PILLARS -->
+  <section class="pillars">
+    <div class="section-header reveal">
+      <div>
+        <p class="section-tag">The Foundation</p>
+        <h2 class="section-title">Built On<br>These Pillars</h2>
+      </div>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card reveal">
+        <p class="pillar-number">01</p>
+        <h3 class="pillar-name">Faith</h3>
+        <div class="pillar-divider"></div>
+        <p class="pillar-desc">True transformation begins with trust in something greater than yourself.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-1">
+        <p class="pillar-number">02</p>
+        <h3 class="pillar-name">Discipline</h3>
+        <div class="pillar-divider"></div>
+        <p class="pillar-desc">Every rep, every morning, every choice — compounding toward who you were made to be.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-2">
+        <p class="pillar-number">03</p>
+        <h3 class="pillar-name">Growth</h3>
+        <div class="pillar-divider"></div>
+        <p class="pillar-desc">Not comfort. Progress. The next state requires leaving the last one behind.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-3">
+        <p class="pillar-number">04</p>
+        <h3 class="pillar-name">Purpose</h3>
+        <div class="pillar-divider"></div>
+        <p class="pillar-desc">You were not created by accident. Live with intention. Act with reason.</p>
+      </div>
+      <div class="pillar-card reveal">
+        <p class="pillar-number">05</p>
+        <h3 class="pillar-name">Resilience</h3>
+        <div class="pillar-divider"></div>
+        <p class="pillar-desc">The second state is not built without resistance. Pressure creates form.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-1">
+        <p class="pillar-number">06</p>
+        <h3 class="pillar-name">Consistency</h3>
+        <div class="pillar-divider"></div>
+        <p class="pillar-desc">Daily. Quietly. Without audience. This is where real transformation lives.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-2">
+        <p class="pillar-number">07</p>
+        <h3 class="pillar-name">Transformation</h3>
+        <div class="pillar-divider"></div>
+        <p class="pillar-desc">Renewal is not an event. It is a direction. Keep moving toward it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter reveal">
+    <p class="newsletter-title">Join the Next State.</p>
+    <p class="newsletter-sub">Receive collection releases, journal entries, and exclusive updates.</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="Enter your email">
+      <button class="newsletter-submit">Subscribe</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">Second State</p>
+        <p class="footer-tagline">Faith. Discipline. Progress.<br>Built for the next version of you.</p>
+        <div class="footer-social">
+          <a>Instagram</a>
+          <a>Twitter</a>
+          <a>TikTok</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Shop</p>
+        <ul class="footer-col-links">
+          <li><a onclick="navigate('shop')">All Products</a></li>
+          <li><a onclick="navigate('shop')">Tees</a></li>
+          <li><a onclick="navigate('shop')">Hoodies</a></li>
+          <li><a onclick="navigate('shop')">Accessories</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Brand</p>
+        <ul class="footer-col-links">
+          <li><a onclick="navigate('about')">About</a></li>
+          <li><a onclick="navigate('purpose')">Purpose</a></li>
+          <li><a onclick="navigate('journal')">Journal</a></li>
+          <li><a onclick="navigate('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Support</p>
+        <ul class="footer-col-links">
+          <li><a>Sizing Guide</a></li>
+          <li><a>Shipping</a></li>
+          <li><a>Returns</a></li>
+          <li><a>FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 SECOND STATE. All rights reserved.</p>
+      <p class="footer-copy">BECOME AGAIN.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================== SHOP PAGE ======================== -->
+<div class="page" id="page-shop">
+  <div class="shop-hero" style="padding:0 5vw;padding-top:calc(72px + 60px);padding-bottom:60px">
+    <h1 class="shop-hero h1">Shop</h1>
+    <p class="shop-sub">STATE_01 — TRANSITION COLLECTION</p>
+  </div>
+  <div class="shop-body">
+    <div class="shop-filters">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Tees</button>
+      <button class="filter-btn">Long Sleeves</button>
+      <button class="filter-btn">Hoodies</button>
+      <button class="filter-btn">Accessories</button>
+    </div>
+    <div class="shop-grid">
+      <div class="product-card" onclick="navigate('product')">
+        <div class="product-img"><div class="product-img-inner"><div class="product-img-placeholder"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" stroke="white" stroke-width="0.5" fill="none"/><circle cx="30" cy="30" r="16" stroke="white" stroke-width="0.5" fill="none"/></svg></div></div><div class="product-quick-add">Quick Add +</div></div>
+        <div class="product-info"><p class="product-name">Origin Tee</p><p class="product-meaning">Where every state begins.</p><p class="product-price">$58</p></div>
+      </div>
+      <div class="product-card" onclick="navigate('product')">
+        <div class="product-img"><div class="product-img-inner"><div class="product-img-placeholder"><svg width="60" height="60" viewBox="0 0 60 60"><rect x="15" y="15" width="30" height="30" stroke="white" stroke-width="0.5" fill="none"/><rect x="22" y="22" width="16" height="16" stroke="white" stroke-width="0.5" fill="none"/></svg></div></div><div class="product-quick-add">Quick Add +</div></div>
+        <div class="product-info"><p class="product-name">Transition Tee</p><p class="product-meaning">Built for in-between moments.</p><p class="product-price">$62</p></div>
+      </div>
+      <div class="product-card" onclick="navigate('product')">
+        <div class="product-img"><div class="product-img-inner"><div class="product-img-placeholder"><svg width="60" height="60" viewBox="0 0 60 60"><polygon points="30,5 55,50 5,50" stroke="white" stroke-width="0.5" fill="none"/></svg></div></div><div class="product-quick-add">Quick Add +</div></div>
+        <div class="product-info"><p class="product-name">Ascent Tee</p><p class="product-meaning">The climb never ends.</p><p class="product-price">$62</p></div>
+      </div>
+      <div class="product-card" onclick="navigate('product')">
+        <div class="product-img"><div class="product-img-inner"><div class="product-img-placeholder"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" stroke="white" stroke-width="0.5" fill="none"/><path d="M30 5 L30 55 M5 30 L55 30" stroke="white" stroke-width="0.5"/></svg></div></div><div class="product-quick-add">Quick Add +</div></div>
+        <div class="product-info"><p class="product-name">Essential Tee</p><p class="product-meaning">The foundation of your wardrobe.</p><p class="product-price">$56</p></div>
+      </div>
+      <div class="product-card" onclick="navigate('product')">
+        <div class="product-img"><div class="product-img-inner"><div class="product-img-placeholder"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" stroke="white" stroke-width="0.5" fill="none"/><path d="M16 16 L44 44 M16 44 L44 16" stroke="white" stroke-width="0.5"/></svg></div></div><div class="product-quick-add">Quick Add +</div></div>
+        <div class="product-info"><p class="product-name">Becoming Tee</p><p class="product-meaning">Never final. Always forming.</p><p class="product-price">$64</p></div>
+      </div>
+      <div class="product-card" onclick="navigate('product')">
+        <div class="product-img"><div class="product-img-inner"><div class="product-img-placeholder"><svg width="60" height="60" viewBox="0 0 60 60"><rect x="10" y="10" width="40" height="40" rx="20" stroke="white" stroke-width="0.5" fill="none"/><rect x="20" y="20" width="20" height="20" rx="10" stroke="white" stroke-width="0.5" fill="none"/></svg></div></div><div class="product-quick-add">Quick Add +</div></div>
+        <div class="product-info"><p class="product-name">State Hoodie</p><p class="product-meaning">Warmth for the transition.</p><p class="product-price">$128</p></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.06)">
+      <p class="footer-copy">© 2025 SECOND STATE</p>
+      <a class="footer-copy" style="cursor:pointer;text-decoration:underline" onclick="navigate('home')">← Back Home</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================== PRODUCT DETAIL PAGE ======================== -->
+<div class="page" id="page-product">
+  <div class="product-detail">
+    <div class="product-layout">
+      <div class="product-gallery">
+        <div class="gallery-main">
+          <svg class="gallery-symbol" width="200" height="200" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="90" stroke="white" stroke-width="0.5"/>
+            <circle cx="100" cy="100" r="70" stroke="white" stroke-width="0.5"/>
+            <circle cx="100" cy="100" r="50" stroke="white" stroke-width="0.5"/>
+            <circle cx="100" cy="100" r="30" stroke="white" stroke-width="0.5"/>
+            <circle cx="100" cy="100" r="10" stroke="white" stroke-width="0.5"/>
+            <line x1="100" y1="5" x2="100" y2="195" stroke="white" stroke-width="0.5"/>
+            <line x1="5" y1="100" x2="195" y2="100" stroke="white" stroke-width="0.5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="product-info-panel">
+        <p class="product-collection-tag">STATE_01 — TRANSITION COLLECTION</p>
+        <h1 class="product-title">Becoming<br>Tee</h1>
+        <p class="product-subtitle">Never final. Always forming.</p>
+        <p class="product-price-tag">$64</p>
+        <blockquote class="product-story">
+          "A reminder that transformation is never complete. Every day presents another opportunity to become again. You are not who you were. You are not yet who you will be."
+        </blockquote>
+        <p class="size-label">Select Size</p>
+        <div class="size-grid">
+          <button class="size-btn">XS</button>
+          <button class="size-btn active">S</button>
+          <button class="size-btn">M</button>
+          <button class="size-btn">L</button>
+          <button class="size-btn">XL</button>
+          <button class="size-btn">XXL</button>
+        </div>
+        <button class="add-to-cart" onclick="addToCart('Becoming Tee', 64)">Add to State — $64</button>
+        <div class="product-meta">
+          <div class="meta-item">
+            <p class="meta-label">Material</p>
+            <p class="meta-value">100% Heavyweight Cotton</p>
+          </div>
+          <div class="meta-item">
+            <p class="meta-label">Fit</p>
+            <p class="meta-value">Relaxed Oversized</p>
+          </div>
+          <div class="meta-item">
+            <p class="meta-label">Weight</p>
+            <p class="meta-value">240 GSM</p>
+          </div>
+          <div class="meta-item">
+            <p class="meta-label">Collection</p>
+            <p class="meta-value">STATE_01</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== ABOUT PAGE ======================== -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,#000 0%,#1a1a12 100%)"></div>
+    <div class="about-hero-content" style="position:relative;z-index:1">
+      <p class="about-eyebrow">Our Story</p>
+      <h1 class="about-hero-title">Built<br>Different.</h1>
+      <p class="about-hero-sub">Not a clothing brand. A movement for those who refuse to stay the same.</p>
+    </div>
+  </div>
+  <div class="about-body">
+    <div class="about-grid">
+      <div>
+        <p class="about-sidebar-label">About<br>Second State</p>
+      </div>
+      <div class="about-text reveal">
+        <h2>Why We Exist</h2>
+        <p>SECOND STATE was born from a simple but powerful conviction: <strong>the best version of yourself is still becoming.</strong></p>
+        <p>In a culture that commodifies identity and sells you a finished product, we believe your identity is a process. A daily act of becoming. Every morning you wake up is an invitation to enter your next state.</p>
+        <blockquote class="about-quote">
+          "The person you are is not the person you are required to be. Growth is not optional — it is your original design."
+        </blockquote>
+        <h2 style="margin-top:0">What The Second State Means</h2>
+        <p>In chemistry, a "second state" refers to a substance that has undergone transformation — it is no longer what it was, but something refined, elevated, changed.</p>
+        <p>We carry that into human experience. <strong>You have been through things that changed you.</strong> You carry experiences, failures, victories, and quiet moments that have formed you. SECOND STATE honors that journey — and dresses it.</p>
+        <h2>Why Identity Matters</h2>
+        <p>What you wear is not just fabric. It is a declaration. When you put on a SECOND STATE piece, you are saying something about who you are becoming — not who you were.</p>
+        <p>We build every product with this in mind. The weight of the cotton. The precision of the cut. The message on the tag. <strong>Everything is intentional. Nothing is accidental.</strong></p>
+        <p>Because the people who wear this brand are not accidental either.</p>
+      </div>
+    </div>
+  </div>
+  <section class="newsletter reveal" style="margin:0">
+    <p class="newsletter-title">Join the Movement.</p>
+    <p class="newsletter-sub">Stay updated on new collections, journal entries, and the SECOND STATE story.</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="Your email">
+      <button class="newsletter-submit">Join</button>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.06)">
+      <p class="footer-copy">© 2025 SECOND STATE</p>
+      <a class="footer-copy" style="cursor:pointer;text-decoration:underline" onclick="navigate('home')">← Back Home</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================== PURPOSE PAGE ======================== -->
+<div class="page" id="page-purpose">
+  <div class="purpose-hero">
+    <div class="purpose-hero-bg"></div>
+    <div class="purpose-hero-content">
+      <svg class="purpose-cross" viewBox="0 0 48 48" fill="none">
+        <line x1="24" y1="0" x2="24" y2="48" stroke="white" stroke-width="1.5"/>
+        <line x1="0" y1="16" x2="48" y2="16" stroke="white" stroke-width="1.5"/>
+      </svg>
+      <h1 class="purpose-hero-title">Our<br>Purpose.</h1>
+      <p class="purpose-hero-text">Transformation begins when you stop living by who you were and start becoming who you were created to be.</p>
+    </div>
+  </div>
+  <div class="purpose-sections">
+    <div class="purpose-section reveal">
+      <p class="purpose-section-label">01 — Faith</p>
+      <h2 class="purpose-section-title">Growth Requires Surrender.</h2>
+      <p class="purpose-section-body">
+        We believe that real transformation is not just a product of willpower. It is a product of surrender. The kind of surrender that acknowledges you were designed for more than you currently are — and that getting there requires something greater than self-effort alone.
+        <br><br>
+        SECOND STATE is faith-fueled. Not in the sense of being preachy or performative. In the sense that we believe every person was created with a calling — and that pursuing that calling faithfully, daily, is an act of worship.
+      </p>
+      <blockquote class="purpose-verse">
+        "Do not conform to the pattern of this world, but be transformed by the renewing of your mind."
+        <cite>Romans 12:2</cite>
+      </blockquote>
+    </div>
+    <div class="purpose-section reveal">
+      <p class="purpose-section-label">02 — Discipline</p>
+      <h2 class="purpose-section-title">Become Who You Were Created to Be.</h2>
+      <p class="purpose-section-body">
+        Discipline is not punishment. It is the bridge between who you are and who you were made to be. Every early morning, every hard conversation, every moment you chose growth over comfort — those are the materials your second state is built from.
+        <br><br>
+        We create apparel for those who understand this. For those who move quietly, build consistently, and know that the work done in private always becomes public in time.
+      </p>
+      <blockquote class="purpose-verse">
+        "Renewed daily. Built forward. Never finished."
+        <cite>The Second State Way</cite>
+      </blockquote>
+    </div>
+    <div class="purpose-section reveal">
+      <p class="purpose-section-label">03 — Identity</p>
+      <h2 class="purpose-section-title">You Are Not Defined By Yesterday.</h2>
+      <p class="purpose-section-body">
+        Your identity is not a fixed thing. It is a living, breathing, evolving story. You have already entered multiple states in your life — survived things you thought would break you, grown in ways you didn't expect, become someone you couldn't have imagined years ago.
+        <br><br>
+        SECOND STATE exists to honor that movement. To clothe people who are mid-transition. People who are becoming. People who refuse to be the same person they were last year.
+      </p>
+      <blockquote class="purpose-verse">
+        "Therefore if anyone is in Christ, the new creation has come: The old has gone, the new is here."
+        <cite>2 Corinthians 5:17</cite>
+      </blockquote>
+    </div>
+    <div class="purpose-section reveal">
+      <p class="purpose-section-label">04 — Purpose</p>
+      <h2 class="purpose-section-title">Everything Has Meaning.</h2>
+      <p class="purpose-section-body">
+        There are no accidents in how this brand was built. Every product name carries a message. Every piece of fabric is chosen with intention. Every word on this website was written to remind you of something you already know — but may have forgotten.
+        <br><br>
+        You have a purpose. You have a calling. And every day you live in alignment with that calling, you enter a new state.
+        <br><br>
+        <strong>Evolve quietly. Become again. Faith. Discipline. Progress.</strong>
+      </p>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.06)">
+      <p class="footer-copy">© 2025 SECOND STATE</p>
+      <a class="footer-copy" style="cursor:pointer;text-decoration:underline" onclick="navigate('home')">← Back Home</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================== JOURNAL PAGE ======================== -->
+<div class="page" id="page-journal">
+  <div class="journal-hero" style="padding:0 5vw;padding-top:calc(72px + 80px);padding-bottom:60px">
+    <p style="font-size:9px;font-weight:700;letter-spacing:0.4em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:24px">The Journal</p>
+    <h1>Essays<br>On Becoming.</h1>
+  </div>
+  <div class="journal-body">
+    <div class="journal-grid">
+      <div class="journal-card reveal">
+        <div class="journal-card-img"><div class="journal-card-img-inner"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" stroke="white" stroke-width="0.5" fill="none" opacity="0.3"/></svg></div></div>
+        <div class="journal-card-body">
+          <p class="journal-card-cat">Discipline</p>
+          <h3 class="journal-card-title">The Discipline Gap</h3>
+          <p class="journal-card-excerpt">The distance between who you are and who you want to be is not motivation. It is discipline. And discipline is built one unglamorous decision at a time.</p>
+          <a class="journal-card-read">Read Essay →</a>
+        </div>
+      </div>
+      <div class="journal-card reveal reveal-delay-1">
+        <div class="journal-card-img"><div class="journal-card-img-inner"><svg width="48" height="48" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" stroke="white" stroke-width="0.5" fill="none" opacity="0.3"/></svg></div></div>
+        <div class="journal-card-body">
+          <p class="journal-card-cat">Mindset</p>
+          <h3 class="journal-card-title">Built Forward</h3>
+          <p class="journal-card-excerpt">Stop building your life around your past. You cannot move forward while constantly reviewing what is behind you. The second state only opens ahead.</p>
+          <a class="journal-card-read">Read Essay →</a>
+        </div>
+      </div>
+      <div class="journal-card reveal reveal-delay-2">
+        <div class="journal-card-img"><div class="journal-card-img-inner"><svg width="48" height="48" viewBox="0 0 48 48"><polygon points="24,4 44,40 4,40" stroke="white" stroke-width="0.5" fill="none" opacity="0.3"/></svg></div></div>
+        <div class="journal-card-body">
+          <p class="journal-card-cat">Faith</p>
+          <h3 class="journal-card-title">Faith and Consistency</h3>
+          <p class="journal-card-excerpt">Faith without works is empty. But works without faith are exhausting. The intersection of both is where lasting transformation happens.</p>
+          <a class="journal-card-read">Read Essay →</a>
+        </div>
+      </div>
+      <div class="journal-card reveal">
+        <div class="journal-card-img"><div class="journal-card-img-inner"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" stroke="white" stroke-width="0.5" fill="none" opacity="0.3"/><line x1="24" y1="4" x2="24" y2="44" stroke="white" stroke-width="0.5" opacity="0.3"/></svg></div></div>
+        <div class="journal-card-body">
+          <p class="journal-card-cat">Identity</p>
+          <h3 class="journal-card-title">The Power of Becoming Again</h3>
+          <p class="journal-card-excerpt">You have entered your second state more times than you know. This is the essay about recognizing the transformation you are already in.</p>
+          <a class="journal-card-read">Read Essay →</a>
+        </div>
+      </div>
+      <div class="journal-card reveal reveal-delay-1">
+        <div class="journal-card-img"><div class="journal-card-img-inner"><svg width="48" height="48" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" stroke="white" stroke-width="0.5" fill="none" opacity="0.3"/><rect x="16" y="16" width="16" height="16" stroke="white" stroke-width="0.5" fill="none" opacity="0.3"/></svg></div></div>
+        <div class="journal-card-body">
+          <p class="journal-card-cat">Fitness</p>
+          <h3 class="journal-card-title">The Body as Blueprint</h3>
+          <p class="journal-card-excerpt">Training your body is not vanity. It is practice for every other area of life. The gym teaches you that progress follows process — always.</p>
+          <a class="journal-card-read">Read Essay →</a>
+        </div>
+      </div>
+      <div class="journal-card reveal reveal-delay-2">
+        <div class="journal-card-img"><div class="journal-card-img-inner"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" stroke="white" stroke-width="0.5" fill="none" opacity="0.3"/><path d="M12 12 L36 36" stroke="white" stroke-width="0.5" opacity="0.3"/></svg></div></div>
+        <div class="journal-card-body">
+          <p class="journal-card-cat">Entrepreneurship</p>
+          <h3 class="journal-card-title">Build Before You're Ready</h3>
+          <p class="journal-card-excerpt">Waiting until you're ready is how dreams stay dreams. The second state is entered in motion — not in preparation.</p>
+          <a class="journal-card-read">Read Essay →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.06)">
+      <p class="footer-copy">© 2025 SECOND STATE</p>
+      <a class="footer-copy" style="cursor:pointer;text-decoration:underline" onclick="navigate('home')">← Back Home</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================== CONTACT PAGE ======================== -->
+<div class="page" id="page-contact">
+  <div class="contact-page">
+    <div class="contact-left">
+      <h1 class="contact-title">Get In<br>Touch.</h1>
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <p class="contact-info-label">Email</p>
+          <p class="contact-info-value">hello@secondstate.co</p>
+        </div>
+        <div class="contact-info-item">
+          <p class="contact-info-label">Press & Partnerships</p>
+          <p class="contact-info-value">press@secondstate.co</p>
+        </div>
+        
+        <div class="contact-info-item">
+          <p class="contact-info-label">Response Time</p>
+          <p class="contact-info-value">Within 48 hours</p>
+        </div>
+      </div>
+      <div class="contact-socials">
+        <a class="contact-social-link">Instagram</a>
+        <a class="contact-social-link">Twitter</a>
+        <a class="contact-social-link">TikTok</a>
+      </div>
+    </div>
+    <div class="contact-right">
+      <h2 class="contact-form-title">Send a Message</h2>
+      <div>
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-input" type="text" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input class="form-input" type="text" placeholder="What is this about?">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell us what's on your mind..."></textarea>
+        </div>
+        <button class="form-submit">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// CURSOR
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
+animRing();
+document.querySelectorAll('a,button,[onclick]').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform='translate(-50%,-50%) scale(2.5)';ring.style.transform='translate(-50%,-50%) scale(1.5)'});
+  el.addEventListener('mouseleave',()=>{cursor.style.transform='translate(-50%,-50%) scale(1)';ring.style.transform='translate(-50%,-50%) scale(1)'});
+});
+// LOADER
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('loader').classList.add('hidden')},800);});
+// SCROLL NAV
+window.addEventListener('scroll',()=>{document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>30);});
+// NAVIGATION
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  window.scrollTo(0,0);
+  setTimeout(()=>initReveal(),100);
+}
+// MOBILE MENU
+function openMobileMenu(){document.getElementById('mobileMenu').classList.add('open')}
+function closeMobileMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+// CART
+let cart=[];
+function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('cartOverlay').classList.add('open');}
+function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('cartOverlay').classList.remove('open');}
+function addToCart(name,price){cart.push({name,price});updateCart();openCart();}
+function updateCart(){
+  const count=cart.length;
+  document.getElementById('cartCount').textContent=count;
+  document.getElementById('navCartCount').textContent=count;
+  const total=cart.reduce((s,i)=>s+i.price,0);
+  document.getElementById('cartTotal').textContent='$'+total;
+  if(count>0){
+    document.getElementById('cartFooter').style.display='block';
+    document.getElementById('cartBody').innerHTML=cart.map((item,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid rgba(0,0,0,0.08)"><div><p style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px">${item.name}</p><p style="font-size:10px;color:#888">Size: M</p></div><p style="font-size:12px;font-weight:600">$${item.price}</p></div>`).join('');
+  }
+}
+// SIZE BUTTONS
+document.querySelectorAll('.size-btn').forEach(btn=>{
+  btn.addEventListener('click',function(){this.closest('.size-grid').querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active');});
+});
+// FILTER BUTTONS
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',function(){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active');});
+});
+// SCROLL REVEAL
+function initReveal(){
+  const els=document.querySelectorAll('.page.active .reveal');
+  const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>obs.observe(el));
+}
+initReveal();
+</script>
+</body>
+</html>
